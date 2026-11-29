@@ -1,0 +1,6 @@
+TIPO,ID,TITULO,DURACION,GENERO,EXTRA1,EXTRA2,EXTRA3,RELACIONES
+PELICULA,1,Avatar: The Way of Water,192,Ciencia Ficción,20th Century Studios,,,Sam|Worthington|Jake Sully;Zoe|Saldaña|Neytiri
+SERIE,2,Game of Thrones,60,Fantasía,,,,1|10;2|10;3|10
+DOCUMENTAL,3,Cosmos: Una Odisea de Espacio-Tiempo,45,Ciencia,Astronomía y Física,,,Neil deGrasse Tyson|Astrofísica;Ann Druyan|Comunicación Científica
+VIDEOCLIP,4,Thriller,14,Pop / Terror,Michael Jackson,Thriller,4K Ultra HD,
+TRANSMISION,5,Gran Final de Esports,240,Gaming,Ibai Llanos,Twitch,3450000,
