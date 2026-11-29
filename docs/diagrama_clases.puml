@@ -1,0 +1,77 @@
+@startuml
+skinparam classAttributeIconSize 0
+package "modelo" {
+  abstract class ContenidoAudiovisual {
+    - id: int
+    - titulo: String
+    - duracionEnMinutos: int
+    - genero: String
+    + {abstract} getTipo(): String
+    + {abstract} obtenerDetalleFormateado(): String
+  }
+  class Pelicula {
+    - estudio: String
+    - reparto: List<Actor>
+    + agregarActor(Actor)
+  }
+  class SerieDeTV {
+    - temporadas: List<Temporada>
+    + agregarTemporada(int, int)
+  }
+  class Documental {
+    - tema: String
+    - investigadores: List<Investigador>
+    + agregarInvestigador(Investigador)
+  }
+  class Videoclip {
+    - artista: String
+    - album: String
+    - resolucion: String
+  }
+  class TransmisionEnVivo {
+    - streamer: String
+    - plataforma: String
+    - picoEspectadores: int
+  }
+  class Actor
+  class Temporada
+  class Investigador
+  class CatalogoAudiovisual
+
+  ContenidoAudiovisual <|-- Pelicula
+  ContenidoAudiovisual <|-- SerieDeTV
+  ContenidoAudiovisual <|-- Documental
+  ContenidoAudiovisual <|-- Videoclip
+  ContenidoAudiovisual <|-- TransmisionEnVivo
+  Pelicula o-- Actor
+  SerieDeTV *-- Temporada
+  Documental o-- Investigador
+  CatalogoAudiovisual o-- ContenidoAudiovisual
+}
+
+package "persistencia" {
+  interface IContenidoReader
+  interface IContenidoWriter
+  interface IContenidoRepositorio
+  class ArchivoCsvRepositorio
+  class ContenidoCsvMapper
+  IContenidoReader <|-- IContenidoRepositorio
+  IContenidoWriter <|-- IContenidoRepositorio
+  IContenidoRepositorio <|.. ArchivoCsvRepositorio
+  ArchivoCsvRepositorio --> ContenidoCsvMapper
+}
+
+package "vista" {
+  interface IVistaContenido
+  class VistaConsola
+  IVistaContenido <|.. VistaConsola
+}
+
+package "controlador" {
+  class ControladorContenido
+}
+
+ControladorContenido --> CatalogoAudiovisual
+ControladorContenido --> IContenidoRepositorio
+ControladorContenido --> IVistaContenido
+@enduml
